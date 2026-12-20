@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0d0d0d;
+  --foreground: #ffffff;
+  --brand: #ffd000;
+  --amber: #e5a400;
+  --graphite: #222222;
+  /* atualizados pelo ScrollFx: pixels rolados e progresso 0..1 */
+  --sy: 0;
+  --p: 0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--brand);
+  --color-amber: var(--amber);
+  --color-graphite: var(--graphite);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-sora);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--brand);
+  color: #0d0d0d;
+}
+
+.eyebrow {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+/* ---------- Revelar ao rolar ---------- */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Barra de progresso ---------- */
+.progress {
+  transform-origin: left;
+  transform: scaleX(var(--p));
+}
+
+/* ---------- Parallax guiado pelo scroll ---------- */
+.parallax-symbol {
+  transform: translateY(calc(var(--sy) * -0.18px)) rotate(calc(var(--sy) * 0.025deg));
+  will-change: transform;
+}
+.spin-rings {
+  transform: rotate(calc(var(--sy) * 0.08deg));
+  will-change: transform;
+}
+.marquee-text {
+  transform: translateX(calc(var(--sy) * -0.35px));
+  will-change: transform;
+}
+
+/* ---------- Intro com a logo ---------- */
+.intro {
+  animation: intro-out 0.7s ease 2.1s forwards;
+}
+.intro-symbol {
+  animation: intro-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both, intro-zoom 0.7s ease 2.1s forwards;
+}
+.intro-bar {
+  transform-origin: left;
+  animation: intro-bar 1.8s ease 0.2s both;
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes intro-zoom {
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes intro-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Obturador ao abrir uma galeria ---------- */
+.shutter {
+  animation: shutter-out 0.9s ease 0.35s forwards;
+}
+.shutter-symbol {
+  animation: shutter-symbol 0.9s ease 0.35s forwards;
+}
+@keyframes shutter-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes shutter-symbol {
+  to {
+    transform: scale(1.8) rotate(12deg);
+  }
+}
+
+/* ---------- Flutuar suave ---------- */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .intro,
+  .shutter {
+    display: none;
+  }
+  .parallax-symbol,
+  .spin-rings,
+  .marquee-text {
+    transform: none !important;
+  }
+  .float {
+    animation: none;
+  }
 }
