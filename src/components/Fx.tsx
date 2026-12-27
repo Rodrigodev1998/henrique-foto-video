@@ -83,8 +83,8 @@ export function Intro() {
   if (!show) return null;
   return (
     <div aria-hidden="true" className="intro fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background">
-      <Image src="/brand/logo-vertical.png" alt="" width={900} height={890} priority className="intro-symbol w-56 md:w-72" />
-      <div className="intro-bar mt-8 h-0.5 w-40 bg-brand" />
+      <Image src="/brand/logo-vertical.png" alt="" width={900} height={890} priority className="intro-symbol w-48 md:w-60" />
+      <div className="intro-bar mt-8 h-0.5 w-40 bg-ink" />
     </div>
   );
 }

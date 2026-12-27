@@ -55,7 +55,7 @@ export function Gallery({ items, category }: { items: MediaItem[]; category: str
               aria-selected={filter === k}
               onClick={() => setFilter(k)}
               className={`rounded-full border px-5 py-2 text-sm transition ${
-                filter === k ? "border-brand bg-brand font-bold text-background" : "border-white/20 text-white/80 hover:border-brand hover:text-brand"
+                filter === k ? "border-ink bg-ink text-white" : "border-line text-muted hover:border-ink hover:text-foreground"
               }`}
             >
               {label}
@@ -69,7 +69,7 @@ export function Gallery({ items, category }: { items: MediaItem[]; category: str
           <button
             key={m.src}
             onClick={() => setOpen(i)}
-            className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-xl bg-graphite text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand"
+            className="group relative mb-4 block w-full break-inside-avoid overflow-hidden bg-soft text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand"
             aria-label={`Abrir ${m.title}`}
           >
             <div className="overflow-hidden">
@@ -91,7 +91,7 @@ export function Gallery({ items, category }: { items: MediaItem[]; category: str
       </div>
 
       {current && (
-        <div role="dialog" aria-modal="true" aria-label={current.title} className="fixed inset-0 z-[90] flex flex-col bg-black" onClick={close}>
+        <div role="dialog" aria-modal="true" aria-label={current.title} className="fixed inset-0 z-[90] flex flex-col bg-black text-white" onClick={close}>
           <div className="flex items-center justify-between px-5 py-4 text-sm" onClick={(e) => e.stopPropagation()}>
             <span className="text-white/70">
               {open! + 1} / {list.length}

@@ -6,7 +6,7 @@ import "./globals.css";
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["300", "400", "600"],
 });
 
 const dmSans = DM_Sans({
